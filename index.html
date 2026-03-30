@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cantus — Music Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0b0f;
+  --bg2: #111117;
+  --bg3: #16161e;
+  --bg4: #1c1c26;
+  --card: #13131a;
+  --card2: #181822;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --accent: #a78bfa;
+  --accent2: #7c3aed;
+  --accent3: #c4b5fd;
+  --green: #4ade80;
+  --red: #f87171;
+  --text: #e8e8f0;
+  --text2: #9898b0;
+  --text3: #5a5a72;
+  --text4: #3a3a52;
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
+  --shadow2: 0 2px 12px rgba(0,0,0,0.3);
+  --radius: 12px;
+  --radius2: 8px;
+  --sidebar: 224px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========== UTILS ========== */
+.hidden { display: none !important; }
+img { display: block; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+a { text-decoration: none; color: inherit; }
+
+/* ========== SCROLLBARS ========== */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text4); }
+
+/* ========== LOGIN PAGE ========== */
+#login-page {
+  min-height: 100vh;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1600&q=80') center/cover no-repeat;
+  filter: brightness(0.18) saturate(0.6);
+  z-index: 0;
+}
+
+.login-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(167,139,250,0.08) 0%, transparent 70%),
+              linear-gradient(to right, rgba(11,11,15,0.9) 0%, rgba(11,11,15,0.3) 100%);
+}
+
+.login-left {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 56px;
+  max-width: 520px;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-brand-icon svg { width: 20px; height: 20px; fill: white; }
+
+.login-brand-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: white;
+}
+
+.login-tagline {
+  margin-top: 64px;
+}
+
+.login-tagline h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  color: white;
+  margin-bottom: 16px;
+}
+
+.login-tagline h1 em {
+  font-style: normal;
+  color: var(--accent3);
+}
+
+.login-tagline p {
+  color: rgba(255,255,255,0.5);
+  font-size: 15px;
+  font-weight: 300;
+  max-width: 340px;
+  line-height: 1.7;
+}
+
+.login-stats {
+  display: flex;
+  gap: 32px;
+  padding-bottom: 8px;
+}
+
+.login-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 2px;
+}
+
+.login-stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.login-right {
+  position: relative;
+  z-index: 1;
+  width: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  background: rgba(11,11,15,0.7);
+  backdrop-filter: blur(24px);
+  border-left: 1px solid var(--border);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 340px;
+}
+
+.login-card h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.login-card .sub {
+  color: var(--text2);
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: var(--accent);
+}
+
+.form-group input::placeholder { color: var(--text4); }
+
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  padding: 12px;
+  border-radius: var(--radius2);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin-top: 6px;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover {
+  background: var(--accent2);
+  transform: translateY(-1px);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider span {
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.social-btns { display: flex; flex-direction: column; gap: 10px; }
+
+.btn-social {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius2);
+  background: var(--bg3);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.btn-social:hover {
+  background: var(--bg4);
+  border-color: var(--border2);
+  transform: translateY(-1px);
+}
+
+.btn-social svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.login-footer a {
+  color: var(--accent3);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* ========== APP LAYOUT ========== */
+#app { display: none; min-height: 100vh; flex-direction: column; }
+#app.visible { display: flex; }
+
+.app-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 64px - 72px);
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+  width: var(--sidebar);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.sidebar-logo-icon {
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar-logo-icon svg { width: 16px; height: 16px; fill: white; }
+
+.sidebar-logo-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.sidebar-section {
+  padding: 0 12px;
+  margin-bottom: 20px;
+}
+
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text4);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 0 8px;
+  margin-bottom: 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--text2);
+  font-size: 13.5px;
+  font-weight: 450;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  margin-bottom: 2px;
+}
+
+.nav-item svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.7; }
+.nav-item:hover { background: var(--bg3); color: var(--text); }
+.nav-item:hover svg { opacity: 1; }
+.nav-item.active { background: rgba(167,139,250,0.12); color: var(--accent3); }
+.nav-item.active svg { opacity: 1; color: var(--accent); }
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--accent);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+.sidebar-library {
+  flex: 1;
+  padding: 0 12px;
+  overflow-y: auto;
+}
+
+.sidebar-playlist {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sidebar-playlist:hover { background: var(--bg3); }
+
+.sidebar-playlist img {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sidebar-playlist-info { min-width: 0; }
+.sidebar-playlist-name { font-size: 12.5px; font-weight: 450; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text2); }
+.sidebar-playlist-meta { font-size: 11px; color: var(--text3); }
+
+/* ========== TOP BAR ========== */
+.topbar {
+  height: 64px;
+  background: rgba(11,11,15,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.search-bar {
+  flex: 1;
+  max-width: 400px;
+  position: relative;
+}
+
+.search-bar input {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 9px 16px 9px 40px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.search-bar input:focus { border-color: var(--accent); background: var(--bg4); }
+.search-bar input::placeholder { color: var(--text4); }
+
+.search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text4);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+.topbar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+  transition: background 0.2s, color 0.2s;
+  position: relative;
+}
+
+.topbar-btn:hover { background: var(--bg4); color: var(--text); }
+
+.topbar-btn svg { width: 16px; height: 16px; }
+
+.notif-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  border: 1.5px solid var(--bg);
+}
+
+.topbar-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border2);
+  cursor: pointer;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 32px;
+}
+
+/* ========== HOME PAGE ========== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* Hero */
+.hero {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 320px;
+  margin-bottom: 36px;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(11,11,15,0.92) 0%, rgba(11,11,15,0.4) 55%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 36px 40px;
+}
+
+.hero-content { max-width: 420px; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(167,139,250,0.18);
+  border: 1px solid rgba(167,139,250,0.3);
+  color: var(--accent3);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.hero h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.hero-meta {
+  color: rgba(255,255,255,0.55);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.hero-actions { display: flex; gap: 10px; align-items: center; }
+
+.btn-play {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-play:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-play svg { width: 15px; height: 15px; fill: white; }
+
+.btn-outline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s;
+  backdrop-filter: blur(8px);
+}
+
+.btn-outline:hover { background: rgba(255,255,255,0.14); }
+.btn-outline svg { width: 14px; height: 14px; }
+
+/* Section headers */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.section-link {
+  font-size: 12px;
+  color: var(--accent3);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.section-link:hover { color: var(--accent); }
+
+/* Horizontal scroll row */
+.h-scroll {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 32px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Artist card */
+.artist-card {
+  flex-shrink: 0;
+  width: 140px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.artist-card:hover { transform: translateY(-3px); }
+
+.artist-img-wrap {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 10px;
+  position: relative;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.artist-card:hover .artist-img-wrap { border-color: var(--accent); }
+
+.artist-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artist-name {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.artist-genre {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* Music grid */
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.music-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.music-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--border2);
+}
+
+.music-card-img-wrap {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.music-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.music-card:hover .music-card-img { transform: scale(1.05); }
+
+.music-card-play {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 4px 16px rgba(167,139,250,0.5);
+}
+
+.music-card:hover .music-card-play { opacity: 1; transform: translateY(0); }
+
+.music-card-play svg { width: 14px; height: 14px; fill: white; margin-left: 2px; }
+
+.music-card-info {
+  padding: 12px 13px 14px;
+}
+
+.music-card-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-card-artist {
+  font-size: 12px;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+.music-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stars { display: flex; gap: 2px; }
+.star { color: var(--text4); font-size: 11px; }
+.star.on { color: #fbbf24; }
+.music-card-plays { font-size: 11px; color: var(--text4); margin-left: auto; }
+
+/* Discovery section */
+.discovery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.discovery-main {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  height: 220px;
+}
+
+.discovery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.5);
+}
+
+.discovery-main-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11,11,15,0.9) 0%, transparent 60%);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.discovery-tag {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent3);
+  margin-bottom: 5px;
+}
+
+.discovery-main-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.discovery-main-sub { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+.discovery-stack { display: flex; flex-direction: column; gap: 10px; }
+
+.discovery-mini {
+  background: var(--card);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  flex: 1;
+}
+
+.discovery-mini:hover { background: var(--card2); border-color: var(--border2); }
+
+.discovery-mini img {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.discovery-mini-title { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.discovery-mini-sub { font-size: 11px; color: var(--text3); }
+
+/* Community highlights */
+.discussion-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+
+.discussion-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.discussion-card:hover {
+  background: var(--card2);
+  border-color: var(--border2);
+  transform: translateX(3px);
+}
+
+.discussion-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.discussion-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.discussion-user { font-size: 12.5px; font-weight: 500; color: var(--text); }
+.discussion-time { font-size: 11px; color: var(--text3); margin-left: auto; }
+
+.discussion-title { font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+
+.discussion-preview {
+  font-size: 12.5px;
+  color: var(--text3);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.discussion-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.discussion-tag-pill {
+  background: rgba(167,139,250,0.1);
+  color: var(--accent3);
+  border: 1px solid rgba(167,139,250,0.2);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.discussion-stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.discussion-stat svg { width: 13px; height: 13px; }
+
+/* ========== ARTIST PROFILE ========== */
+.artist-banner {
+  position: relative;
+  height: 280px;
+  border-radius: 14px;
+  overflow: visible;
+  margin-bottom: 60px;
+}
+
+.artist-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+  border-radius: 14px;
+}
+
+.artist-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, var(--bg) 100%);
+  border-radius: 14px;
+}
+
+.artist-profile-pic {
+  position: absolute;
+  bottom: -50px;
+  left: 36px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bg);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+.artist-info-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding: 0 4px;
+}
+
+.artist-info-left { padding-left: 0; }
+
+.artist-page-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin-bottom: 4px;
+}
+
+.artist-page-genre { font-size: 13px; color: var(--text3); }
+
+.artist-stats {
+  display: flex;
+  gap: 24px;
+}
+
+.artist-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+.artist-stat-label { font-size: 11px; color: var(--text3); text-align: center; }
+
+.artist-actions { display: flex; gap: 10px; margin-bottom: 28px; }
+
+.btn-follow {
+  background: var(--accent);
+  color: white;
+  padding: 9px 24px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-follow:hover { background: var(--accent2); transform: translateY(-1px); }
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-icon:hover { background: var(--bg4); color: var(--text); }
+.btn-icon svg { width: 16px; height: 16px; }
+
+.discography-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.tracks-list { display: flex; flex-direction: column; margin-bottom: 32px; }
+
+.track-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.track-row:hover { background: var(--card); }
+
+.track-num { font-size: 13px; color: var(--text4); width: 20px; text-align: right; flex-shrink: 0; font-family: 'DM Mono', monospace; }
+
+.track-row img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.track-info { flex: 1; min-width: 0; }
+.track-title { font-size: 13.5px; font-weight: 450; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-album { font-size: 11.5px; color: var(--text3); }
+.track-duration { font-size: 12px; color: var(--text3); font-family: 'DM Mono', monospace; margin-left: auto; }
+.track-plays { font-size: 11.5px; color: var(--text4); width: 70px; text-align: right; font-family: 'DM Mono', monospace; }
+
+/* ========== COMMUNITY PAGE ========== */
+.community-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+}
+
+.community-posts { display: flex; flex-direction: column; gap: 14px; }
+
+.post-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.post-card:hover { border-color: var(--border2); }
+
+.post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+
+.post-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-user { font-size: 13.5px; font-weight: 500; }
+.post-time { font-size: 11.5px; color: var(--text3); }
+.post-role {
+  margin-left: 6px;
+  font-size: 10px;
+  background: rgba(74,222,128,0.12);
+  color: var(--green);
+  border: 1px solid rgba(74,222,128,0.2);
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.post-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 8px; }
+.post-body { font-size: 13px; color: var(--text2); line-height: 1.65; margin-bottom: 14px; }
+
+.post-attached {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.post-attached img {
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.post-attached-title { font-size: 12.5px; font-weight: 500; }
+.post-attached-meta { font-size: 11px; color: var(--text3); }
+
+.post-footer { display: flex; align-items: center; gap: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+.post-action {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--text3);
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.post-action:hover { background: var(--bg3); color: var(--text); }
+.post-action svg { width: 14px; height: 14px; }
+.post-action.liked { color: #f87171; }
+
+.community-sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+.widget-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.widget-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: -0.2px;
+}
+
+.trending-topic {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.trending-topic:last-child { border-bottom: none; }
+.trending-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text4); width: 16px; }
+.trending-topic-name { font-size: 13px; font-weight: 450; flex: 1; }
+.trending-count { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+
+.online-users { display: flex; flex-direction: column; gap: 10px; }
+
+.online-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.online-user-avatar-wrap { position: relative; flex-shrink: 0; }
+
+.online-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.online-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--green);
+  border-radius: 50%;
+  border: 1.5px solid var(--card);
+}
+
+.online-user-name { font-size: 13px; font-weight: 450; }
+.online-user-activity { font-size: 11px; color: var(--text3); }
+
+/* ========== JAMMING ZONE ========== */
+.jam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.jam-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.jam-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: var(--border2);
+}
+
+.jam-card-header {
+  position: relative;
+  height: 130px;
+  overflow: hidden;
+}
+
+.jam-card-header img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45);
+  transition: transform 0.3s;
+}
+
+.jam-card:hover .jam-card-header img { transform: scale(1.05); }
+
+.jam-live-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #ef4444;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.jam-live-dot {
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.jam-genre-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  color: var(--text2);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.jam-card-body { padding: 14px 16px; }
+
+.jam-card-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.3px; }
+.jam-card-host { font-size: 12px; color: var(--text3); margin-bottom: 12px; }
+
+.jam-members {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jam-avatars { display: flex; }
+
+.jam-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--card);
+  margin-left: -8px;
+}
+
+.jam-avatars .jam-avatar:first-child { margin-left: 0; }
+
+.jam-member-count { font-size: 12px; color: var(--text3); }
+
+.jam-card-footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jam-listeners { font-size: 11.5px; color: var(--text3); display: flex; align-items: center; gap: 5px; }
+.jam-listeners svg { width: 13px; height: 13px; }
+
+.btn-join {
+  background: rgba(167,139,250,0.15);
+  border: 1px solid rgba(167,139,250,0.3);
+  color: var(--accent3);
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-join:hover { background: rgba(167,139,250,0.25); border-color: var(--accent); }
+
+/* Create jam btn */
+.create-jam-banner {
+  background: linear-gradient(135deg, rgba(167,139,250,0.12) 0%, rgba(124,58,237,0.08) 100%);
+  border: 1px solid rgba(167,139,250,0.2);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.create-jam-text h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.create-jam-text p { font-size: 13px; color: var(--text3); }
+
+.btn-create-jam {
+  background: var(--accent);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-create-jam:hover { background: var(--accent2); transform: translateY(-1px); }
+
+/* ========== PLAYER BAR ========== */
+.player-bar {
+  height: 72px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.player-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.player-track img {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.player-track-title { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.player-track-artist { font-size: 11.5px; color: var(--text3); }
+
+.player-heart {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text3);
+  border-radius: 50%;
+  transition: color 0.2s;
+}
+
+.player-heart:hover { color: #f87171; }
+.player-heart svg { width: 15px; height: 15px; }
+
+.player-controls {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.player-btn {
+  color: var(--text2);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: color 0.2s, background 0.2s;
+}
+
+.player-btn:hover { color: var(--text); }
+.player-btn svg { width: 16px; height: 16px; }
+
+.player-play-btn {
+  width: 38px;
+  height: 38px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.player-play-btn:hover { transform: scale(1.06); background: #e8e8f0; }
+.player-play-btn svg { width: 16px; height: 16px; fill: var(--bg); margin-left: 2px; }
+
+.player-progress { width: 100%; display: flex; align-items: center; gap: 10px; }
+
+.progress-time { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; width: 32px; }
+.progress-time:last-child { text-align: right; }
+
+.progress-track {
+  flex: 1;
+  height: 3px;
+  background: var(--bg4);
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  width: 34%;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 9px;
+  height: 9px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.progress-track:hover .progress-fill::after { opacity: 1; }
+
+.player-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 200px;
+  justify-content: flex-end;
+}
+
+.player-right svg { width: 16px; height: 16px; }
+.volume-icon { color: var(--text2); }
+
+.volume-track {
+  width: 80px;
+  height: 3px;
+  background: var(--bg4);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.volume-fill {
+  height: 100%;
+  background: var(--text2);
+  border-radius: 3px;
+  width: 65%;
+}
+
+/* ========== PAGE TRANSITION ========== */
+.page {
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .discovery-grid { grid-template-columns: 1fr; }
+  .community-layout { grid-template-columns: 1fr; }
+  .login-left { display: none; }
+  .login-right { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== LOGIN PAGE ========== -->
+<div id="login-page">
+  <div class="login-bg"></div>
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="login-brand-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18A9 9 0 0012 3zm0 2a7 7 0 110 14A7 7 0 0112 5zm0 2a5 5 0 100 10A5 5 0 0012 7zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+      </div>
+      <span class="login-brand-name">Cantus</span>
+    </div>
+    <div class="login-tagline">
+      <h1>Where <em>music</em> meets community.</h1>
+      <p>Discover artists, share your listens, and jam with people who feel the same frequencies you do.</p>
+    </div>
+    <div class="login-stats">
+      <div>
+        <div class="login-stat-num">2.4M</div>
+        <div class="login-stat-label">Listeners</div>
+      </div>
+      <div>
+        <div class="login-stat-num">840K</div>
+        <div class="login-stat-label">Artists</div>
+      </div>
+      <div>
+        <div class="login-stat-num">18K</div>
+        <div class="login-stat-label">Jam Rooms</div>
+      </div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-card">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to continue to Cantus</p>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="you@example.com" id="login-email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="••••••••" id="login-pass">
+      </div>
+
+      <button class="btn-primary" onclick="enterApp()">Sign in</button>
+
+      <div class="divider"><span>or continue with</span></div>
+
+      <div class="social-btns">
+        <button class="btn-social" onclick="enterApp()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.545 10.239v3.821h5.445c-.712 2.315-2.647 3.972-5.445 3.972a6.033 6.033 0 110-12.064c1.498 0 2.866.549 3.921 1.453l2.814-2.814A9.969 9.969 0 0012.545 3C7.021 3 2.543 7.477 2.543 13s4.478 10 10.002 10c8.396 0 10.249-7.85 9.426-11.748l-9.426-.013z"/></svg>
+          Continue with Google
+        </button>
+        <button class="btn-social" onclick="enterApp()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.268 2.75 1.026A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.026 2.747-1.026.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          Continue with GitHub
+        </button>
+        <button class="btn-social" onclick="enterApp()">
+          <svg viewBox="0 0 24 24" fill="#1DB954"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.305-1.76-8.786-.963-.335.077-.67-.133-.746-.469-.077-.335.132-.67.469-.746 3.809-.87 7.077-.496 9.713 1.115.293.18.386.563.207.856zm1.223-2.723c-.226.367-.706.482-1.072.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.127-.848-.106-.973-.517-.125-.413.108-.848.52-.973 3.632-1.102 8.147-.568 11.233 1.329.366.226.48.707.257 1.07zm.105-2.835c-3.223-1.914-8.54-2.09-11.618-1.156-.494.15-1.017-.129-1.166-.623-.148-.494.13-1.017.623-1.165 3.53-1.073 9.396-.866 13.105 1.337.445.264.59.838.327 1.282-.264.443-.838.59-1.271.325z"/></svg>
+          Continue with Spotify
+        </button>
+      </div>
+
+      <p class="login-footer">Don't have an account? <a onclick="enterApp()">Sign up free</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== APP ========== -->
+<div id="app">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:8px;margin-right:8px;">
+      <div class="sidebar-logo-icon" style="width:28px;height:28px;">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18A9 9 0 0012 3zm0 2a7 7 0 110 14A7 7 0 0112 5zm0 2a5 5 0 100 10A5 5 0 0012 7zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+      </div>
+      <span style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;letter-spacing:-0.3px;">Cantus</span>
+    </div>
+
+    <div style="display:flex;gap:6px;flex-shrink:0;">
+      <button class="topbar-btn" onclick="goBack()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="topbar-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="search-bar">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Artists, albums, songs, rooms…">
+    </div>
+
+    <div class="topbar-actions">
+      <button class="topbar-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span class="notif-dot"></span>
+      </button>
+      <button class="topbar-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </button>
+      <img src="https://i.pravatar.cc/150?img=47" class="topbar-avatar" alt="avatar" onclick="showPage('home')">
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="app-body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-logo" style="border:none;padding-bottom:0;margin-bottom:12px;">
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Discover</div>
+        <div class="nav-item active" onclick="showPage('home')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+          Home
+        </div>
+        <div class="nav-item" onclick="showPage('home')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Explore
+        </div>
+        <div class="nav-item" onclick="showPage('home')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21"/></svg>
+          Charts
+        </div>
+        <div class="nav-item" onclick="showPage('jam')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19V6l12-3v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="15" r="3"/></svg>
+          Jamming Zone
+          <span class="nav-badge">12</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Community</div>
+        <div class="nav-item" onclick="showPage('community')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Community
+        </div>
+        <div class="nav-item" onclick="showPage('artist')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          Following
+        </div>
+        <div class="nav-item" onclick="showPage('home')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Playlists
+        </div>
+      </div>
+
+      <div class="sidebar-section" style="margin-bottom:8px;">
+        <div class="sidebar-section-label">Your Library</div>
+      </div>
+
+      <div class="sidebar-library" id="sidebar-playlists"></div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content" id="main-content">
+
+      <!-- HOME PAGE -->
+      <div class="page active" id="page-home">
+        <!-- HERO -->
+        <div class="hero">
+          <img class="hero-img" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1400&q=80" alt="Featured">
+          <div class="hero-overlay">
+            <div class="hero-content">
+              <div class="hero-badge">Featured Release</div>
+              <h2>Midnight Architectures</h2>
+              <div class="hero-meta">Neon Vessel · Alt Electronic · 2024</div>
+              <div class="hero-actions">
+                <button class="btn-play">
+                  <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+                  Play Now
+                </button>
+                <button class="btn-outline">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  Share
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRENDING ARTISTS -->
+        <div class="section-header">
+          <div class="section-title">Trending Artists</div>
+          <span class="section-link">See all →</span>
+        </div>
+        <div class="h-scroll" id="trending-artists"></div>
+
+        <!-- DISCOVERY GRID -->
+        <div class="section-header">
+          <div class="section-title">Picked for You</div>
+          <span class="section-link">Refresh picks</span>
+        </div>
+        <div class="discovery-grid">
+          <div class="discovery-main" onclick="showPage('artist')">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80" alt="Discovery">
+            <div class="discovery-main-overlay">
+              <div class="discovery-tag">Artist Spotlight</div>
+              <div class="discovery-main-title">Aarav Mehta</div>
+              <div class="discovery-main-sub">Ambient Fusion · Mumbai · 283K monthly listeners</div>
+            </div>
+          </div>
+          <div class="discovery-stack">
+            <div class="discovery-mini">
+              <img src="https://picsum.photos/seed/album1/80/80" alt="album">
+              <div>
+                <div class="discovery-mini-title">Desert Echo</div>
+                <div class="discovery-mini-sub">Psychedelic Rock · New</div>
+              </div>
+            </div>
+            <div class="discovery-mini">
+              <img src="https://picsum.photos/seed/album2/80/80" alt="album">
+              <div>
+                <div class="discovery-mini-title">Chlorophyll</div>
+                <div class="discovery-mini-sub">Lo-fi Soul · 1.1M plays</div>
+              </div>
+            </div>
+            <div class="discovery-mini">
+              <img src="https://picsum.photos/seed/album3/80/80" alt="album">
+              <div>
+                <div class="discovery-mini-title">Lucid State</div>
+                <div class="discovery-mini-sub">Trip-Hop · Trending</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW RELEASES -->
+        <div class="section-header">
+          <div class="section-title">New Releases</div>
+          <span class="section-link">See all →</span>
+        </div>
+        <div class="music-grid" id="new-releases"></div>
+
+        <!-- COMMUNITY HIGHLIGHTS -->
+        <div class="section-header">
+          <div class="section-title">From the Community</div>
+          <span class="section-link" onclick="showPage('community')">Go to community →</span>
+        </div>
+        <div class="discussion-list" id="home-discussions"></div>
+      </div>
+
+      <!-- ARTIST PAGE -->
+      <div class="page" id="page-artist">
+        <div class="artist-banner">
+          <img class="artist-banner-img" src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=1400&q=80" alt="Artist Banner">
+          <div class="artist-banner-overlay"></div>
+          <img class="artist-profile-pic" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200&q=80" alt="Aarav Mehta">
+        </div>
+
+        <div class="artist-info-row">
+          <div class="artist-info-left">
+            <div class="artist-page-name">Aarav Mehta</div>
+            <div class="artist-page-genre">Ambient Fusion · Mumbai, India</div>
+          </div>
+          <div class="artist-stats">
+            <div>
+              <div class="artist-stat-num">283K</div>
+              <div class="artist-stat-label">Monthly</div>
+            </div>
+            <div>
+              <div class="artist-stat-num">41.2K</div>
+              <div class="artist-stat-label">Followers</div>
+            </div>
+            <div>
+              <div class="artist-stat-num">7</div>
+              <div class="artist-stat-label">Albums</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="artist-actions">
+          <button class="btn-follow">Follow</button>
+          <button class="btn-play" style="padding:9px 18px;font-size:13px;">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+            Play
+          </button>
+          <button class="btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <button class="btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+          </button>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">Popular Tracks</div>
+        </div>
+        <div class="tracks-list" id="artist-tracks"></div>
+
+        <div class="section-header" style="margin-top:16px;">
+          <div class="section-title">Discography</div>
+          <span class="section-link">All releases →</span>
+        </div>
+        <div class="discography-grid" id="discography"></div>
+      </div>
+
+      <!-- COMMUNITY PAGE -->
+      <div class="page" id="page-community">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;">
+          <div>
+            <h1 style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;letter-spacing:-0.8px;margin-bottom:4px;">Community</h1>
+            <p style="color:var(--text3);font-size:13px;">Music conversations, reviews & discoveries · <span style="color:var(--green);">2,847 online now</span></p>
+          </div>
+          <button class="btn-play" style="font-size:13px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Post
+          </button>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+          <button style="background:rgba(167,139,250,0.15);border:1px solid rgba(167,139,250,0.3);color:var(--accent3);padding:6px 14px;border-radius:16px;font-size:12.5px;font-weight:600;">All Posts</button>
+          <button style="background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:16px;font-size:12.5px;">Reviews</button>
+          <button style="background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:16px;font-size:12.5px;">Recommendations</button>
+          <button style="background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:16px;font-size:12.5px;">Debates</button>
+          <button style="background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:16px;font-size:12.5px;">News</button>
+        </div>
+
+        <div class="community-layout">
+          <div class="community-posts" id="community-posts"></div>
+          <div class="community-sidebar">
+            <div class="widget-card">
+              <div class="widget-title">Trending Topics</div>
+              <div id="trending-topics"></div>
+            </div>
+            <div class="widget-card">
+              <div class="widget-title">Online Now</div>
+              <div class="online-users" id="online-users"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JAM PAGE -->
+      <div class="page" id="page-jam">
+        <div style="margin-bottom:24px;">
+          <h1 style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;letter-spacing:-0.8px;margin-bottom:4px;">Jamming Zone</h1>
+          <p style="color:var(--text3);font-size:13px;">Live listening rooms, collab sessions & open stages</p>
+        </div>
+
+        <div class="create-jam-banner">
+          <div class="create-jam-text">
+            <h3>Start your own Jam Room</h3>
+            <p>Invite friends, pick a vibe, and spin tracks together live</p>
+          </div>
+          <button class="btn-create-jam">+ Create Room</button>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">🔴 Live Now</div>
+          <span class="section-link">All rooms →</span>
+        </div>
+        <div class="jam-grid" id="jam-live"></div>
+
+        <div class="section-header">
+          <div class="section-title">Starting Soon</div>
+          <span class="section-link">Schedule →</span>
+        </div>
+        <div class="jam-grid" id="jam-soon"></div>
+      </div>
+
+    </div><!-- end main-content -->
+  </div><!-- end app-body -->
+
+  <!-- PLAYER BAR -->
+  <div class="player-bar">
+    <div class="player-track">
+      <img src="https://picsum.photos/seed/playing/80/80" alt="track">
+      <div>
+        <div class="player-track-title">In the Clear</div>
+        <div class="player-track-artist">Aarav Mehta</div>
+      </div>
+      <button class="player-heart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </button>
+    </div>
+
+    <div class="player-controls">
+      <div class="player-buttons">
+        <button class="player-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16,3 21,3 21,8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21,16 21,21 16,21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </button>
+        <button class="player-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="19,20 9,12 19,4"/><rect x="5" y="4" width="3" height="16"/></svg>
+        </button>
+        <button class="player-play-btn">
+          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+        </button>
+        <button class="player-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,4 15,12 5,20"/><rect x="16" y="4" width="3" height="16"/></svg>
+        </button>
+        <button class="player-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17,1 21,5 17,9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7,23 3,19 7,15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+        </button>
+      </div>
+      <div class="player-progress">
+        <span class="progress-time">1:24</span>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+        <span class="progress-time">4:07</span>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <button class="player-btn volume-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>
+      </button>
+      <div class="volume-track"><div class="volume-fill"></div></div>
+      <button class="player-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="3" height="9"/><rect x="14" y="7" width="3" height="5"/></svg>
+      </button>
+    </div>
+  </div>
+
+</div><!-- end app -->
+
+<script>
+// ===== DATA =====
+const artists = [
+  { name: "Neon Vessel", genre: "Alt Electronic", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=300&q=80" },
+  { name: "Clara Osei", genre: "Afrobeats", img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=300&q=80" },
+  { name: "Aarav Mehta", genre: "Ambient Fusion", img: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&q=80" },
+  { name: "The Pale Hours", genre: "Shoegaze", img: "https://images.unsplash.com/photo-1468164016595-6108e4c60c8b?w=300&q=80" },
+  { name: "Zara Nkosi", genre: "Neo-Soul", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&q=80" },
+  { name: "Static Moon", genre: "Indie Rock", img: "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=300&q=80" },
+  { name: "Olivia Ruiz", genre: "Jazz Fusion", img: "https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=300&q=80" },
+];
+
+const albums = [
+  { title: "Midnight Architectures", artist: "Neon Vessel", img: "https://picsum.photos/seed/alb1/300/300", plays: "2.1M", rating: 4 },
+  { title: "Tide Patterns", artist: "Clara Osei", img: "https://picsum.photos/seed/alb2/300/300", plays: "980K", rating: 5 },
+  { title: "In the Clear", artist: "Aarav Mehta", img: "https://picsum.photos/seed/alb3/300/300", plays: "640K", rating: 4 },
+  { title: "Glass Ceiling", artist: "The Pale Hours", img: "https://picsum.photos/seed/alb4/300/300", plays: "1.4M", rating: 3 },
+  { title: "Drift Lines", artist: "Zara Nkosi", img: "https://picsum.photos/seed/alb5/300/300", plays: "750K", rating: 5 },
+  { title: "Colour Theory", artist: "Static Moon", img: "https://picsum.photos/seed/alb6/300/300", plays: "320K", rating: 4 },
+  { title: "Late Bloom", artist: "Olivia Ruiz", img: "https://picsum.photos/seed/alb7/300/300", plays: "890K", rating: 4 },
+  { title: "Second Gravity", artist: "Neon Vessel", img: "https://picsum.photos/seed/alb8/300/300", plays: "540K", rating: 3 },
+];
+
+const discussions = [
+  { user: "Priya K.", avatar: "https://i.pravatar.cc/150?img=5", time: "14m ago", title: "Why Neon Vessel's new album is a genre-defining moment", preview: "It's rare when an electronic artist this deep in their career still manages to surprise. Midnight Architectures feels like a recalibration of the entire alt-electronic scene.", tag: "Review", comments: 47, likes: 182 },
+  { user: "Marcus T.", avatar: "https://i.pravatar.cc/150?img=12", time: "1h ago", title: "Am I the only one sleeping on Clara Osei?", preview: "I genuinely don't understand how this artist isn't already at 10M monthly listeners. Tide Patterns is the most emotionally complete album I've heard this year.", tag: "Discussion", comments: 93, likes: 341 },
+  { user: "Yuki M.", avatar: "https://i.pravatar.cc/150?img=22", time: "3h ago", title: "Essential ambient albums for deep work — the definitive list", preview: "Built this over 3 years of actually trying to focus. Tested everything from classic Brian Eno to contemporary stuff. Here's what actually works.", tag: "Playlist", comments: 128, likes: 612 },
+];
+
+const posts = [
+  { user: "Priya K.", role: "Critic", avatar: "https://i.pravatar.cc/150?img=5", time: "14m ago", title: "Neon Vessel just redefined what electronic music can do in 2024", body: "I've been sitting with Midnight Architectures for three full weeks now. What struck me isn't the production — though it's immaculate — it's the restraint. There's this track called 'Latency' where nothing happens for 40 seconds and it's somehow the most tense moment on the record.", tag: "Review", album: { title: "Midnight Architectures", meta: "Neon Vessel · Alt Electronic", img: "https://picsum.photos/seed/alb1/100/100" }, comments: 47, likes: 182, liked: false },
+  { user: "Marcus T.", role: null, avatar: "https://i.pravatar.cc/150?img=12", time: "1h ago", title: "Please someone explain why Clara Osei isn't massive yet", body: "Tide Patterns has been my most played record this month. The way she layers Afro-rhythms with ambient production is unlike anything I've heard from an artist at this stage. Is it a marketing problem? Distribution? Because the music is objectively there.", tag: "Discussion", album: null, comments: 93, likes: 341, liked: true },
+  { user: "Yuki M.", role: "Curator", avatar: "https://i.pravatar.cc/150?img=22", time: "3h ago", title: "My 50-album ambient essentials for focus work (with notes)", body: "Three years of iteration. I tried everything — classical, lo-fi, field recordings, generative music. What emerged: texture matters more than melody, no vocals under 80bpm, and always something with a sub-bass presence. Here's the full list with short notes on each.", tag: "Playlist", album: null, comments: 128, likes: 612, liked: false },
+  { user: "Dev B.", role: null, avatar: "https://i.pravatar.cc/150?img=33", time: "5h ago", title: "Hot take: shoegaze and Indian classical are the same genre spiritually", body: "Bear with me. Both use sustained tonal drones to create altered states of consciousness. Both privilege texture over melody. Both have an obsession with the blur between notes. I've been making a playlist that mixes both seamlessly and nobody can tell where one ends.", tag: "Debate", album: null, comments: 204, likes: 887, liked: false },
+];
+
+const tracks = [
+  { title: "In the Clear", album: "In the Clear (Single)", duration: "4:07", plays: "283K", num: 1, img: "https://picsum.photos/seed/alb3/80/80" },
+  { title: "Lattice Work", album: "Vantage EP", duration: "5:22", plays: "198K", num: 2, img: "https://picsum.photos/seed/alb9/80/80" },
+  { title: "Monsoon Data", album: "Fluid States", duration: "6:48", plays: "174K", num: 3, img: "https://picsum.photos/seed/alb10/80/80" },
+  { title: "Threshold (feat. Clara Osei)", album: "Fluid States", duration: "4:53", plays: "142K", num: 4, img: "https://picsum.photos/seed/alb11/80/80" },
+  { title: "Bioluminescence", album: "Vantage EP", duration: "7:14", plays: "128K", num: 5, img: "https://picsum.photos/seed/alb12/80/80" },
+];
+
+const discography = [
+  { title: "Fluid States", year: "2024", img: "https://picsum.photos/seed/disc1/300/300" },
+  { title: "Vantage EP", year: "2023", img: "https://picsum.photos/seed/disc2/300/300" },
+  { title: "Parallel Shore", year: "2022", img: "https://picsum.photos/seed/disc3/300/300" },
+  { title: "Harbour Delay", year: "2021", img: "https://picsum.photos/seed/disc4/300/300" },
+];
+
+const jamRooms = [
+  { title: "Late Night Synthwave", host: "Hosted by @nxtwave_dj", genre: "Synthwave", img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80", live: true, listeners: 247, avatars: [1,2,3,4] },
+  { title: "Ambient Study Session", host: "Hosted by @quiethertz", genre: "Ambient", img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80", live: true, listeners: 89, avatars: [5,6,7] },
+  { title: "Afrobeats Cypher", host: "Hosted by @clarao_official", genre: "Afrobeats", img: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&q=80", live: true, listeners: 432, avatars: [8,9,10,11] },
+  { title: "Indie Rock Vault", host: "Hosted by @staticmoon", genre: "Indie Rock", img: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=600&q=80", live: false, listeners: 0, avatars: [12,13] },
+  { title: "Jazz After Hours", host: "Hosted by @oliviar", genre: "Jazz", img: "https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=600&q=80", live: false, listeners: 0, avatars: [14,15,16] },
+  { title: "Desi Fusion Lounge", host: "Hosted by @aaravmehta", genre: "World", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80", live: false, listeners: 0, avatars: [17,18] },
+];
+
+const trendingTopics = [
+  { name: "#MidnightArchitectures", count: "4.2K posts" },
+  { name: "#AmbientRevival", count: "2.8K posts" },
+  { name: "#ClaraOseiDebut", count: "1.9K posts" },
+  { name: "#JazzFusion2024", count: "1.4K posts" },
+  { name: "#VinylVersusDigital", count: "990 posts" },
+];
+
+const onlineUsers = [
+  { name: "priya_k", activity: "Listening to Neon Vessel", img: "https://i.pravatar.cc/150?img=5" },
+  { name: "marcus_t", activity: "In Afrobeats Cypher room", img: "https://i.pravatar.cc/150?img=12" },
+  { name: "yuki_m", activity: "Reviewing an album", img: "https://i.pravatar.cc/150?img=22" },
+  { name: "dev_b", activity: "Exploring Ambient picks", img: "https://i.pravatar.cc/150?img=33" },
+  { name: "sara_m", activity: "Following 3 new artists", img: "https://i.pravatar.cc/150?img=44" },
+];
+
+const playlists = [
+  { name: "Morning Frequencies", meta: "24 songs", img: "https://picsum.photos/seed/pl1/80/80" },
+  { name: "Work Deep Focus", meta: "18 songs", img: "https://picsum.photos/seed/pl2/80/80" },
+  { name: "Late Night Drives", meta: "31 songs", img: "https://picsum.photos/seed/pl3/80/80" },
+  { name: "Weekend Groove", meta: "42 songs", img: "https://picsum.photos/seed/pl4/80/80" },
+  { name: "Liked Songs", meta: "178 songs", img: "https://picsum.photos/seed/pl5/80/80" },
+];
+
+// ===== RENDER =====
+function stars(n) {
+  return Array.from({length:5},(_,i)=>`<span class="star ${i<n?'on':''}">★</span>`).join('');
+}
+
+function renderArtists() {
+  const el = document.getElementById('trending-artists');
+  el.innerHTML = artists.map(a => `
+    <div class="artist-card" onclick="showPage('artist')">
+      <div class="artist-img-wrap">
+        <img class="artist-img" src="${a.img}" alt="${a.name}">
+      </div>
+      <div class="artist-name">${a.name}</div>
+      <div class="artist-genre">${a.genre}</div>
+    </div>
+  `).join('');
+}
+
+function renderAlbums() {
+  const el = document.getElementById('new-releases');
+  el.innerHTML = albums.map(a => `
+    <div class="music-card">
+      <div class="music-card-img-wrap">
+        <img class="music-card-img" src="${a.img}" alt="${a.title}">
+        <button class="music-card-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button>
+      </div>
+      <div class="music-card-info">
+        <div class="music-card-title">${a.title}</div>
+        <div class="music-card-artist">${a.artist}</div>
+        <div class="music-card-meta">
+          <div class="stars">${stars(a.rating)}</div>
+          <span class="music-card-plays">${a.plays}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderHomeDiscussions() {
+  const el = document.getElementById('home-discussions');
+  el.innerHTML = discussions.map(d => `
+    <div class="discussion-card" onclick="showPage('community')">
+      <div class="discussion-top">
+        <img class="discussion-avatar" src="${d.avatar}" alt="${d.user}">
+        <span class="discussion-user">${d.user}</span>
+        <span class="discussion-time">${d.time}</span>
+      </div>
+      <div class="discussion-title">${d.title}</div>
+      <div class="discussion-preview">${d.preview}</div>
+      <div class="discussion-footer">
+        <span class="discussion-tag-pill">${d.tag}</span>
+        <span class="discussion-stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          ${d.comments}
+        </span>
+        <span class="discussion-stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          ${d.likes}
+        </span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTracks() {
+  const el = document.getElementById('artist-tracks');
+  el.innerHTML = tracks.map(t => `
+    <div class="track-row">
+      <span class="track-num">${t.num}</span>
+      <img src="${t.img}" alt="${t.title}">
+      <div class="track-info">
+        <div class="track-title">${t.title}</div>
+        <div class="track-album">${t.album}</div>
+      </div>
+      <span class="track-plays">${t.plays}</span>
+      <span class="track-duration">${t.duration}</span>
+    </div>
+  `).join('');
+}
+
+function renderDiscography() {
+  const el = document.getElementById('discography');
+  el.innerHTML = discography.map(d => `
+    <div class="music-card">
+      <div class="music-card-img-wrap">
+        <img class="music-card-img" src="${d.img}" alt="${d.title}">
+        <button class="music-card-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></button>
+      </div>
+      <div class="music-card-info">
+        <div class="music-card-title">${d.title}</div>
+        <div class="music-card-artist">${d.year}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCommunityPosts() {
+  const el = document.getElementById('community-posts');
+  el.innerHTML = posts.map((p,i) => `
+    <div class="post-card">
+      <div class="post-header">
+        <img class="post-avatar" src="${p.avatar}" alt="${p.user}">
+        <div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <span class="post-user">${p.user}</span>
+            ${p.role ? `<span class="post-role">${p.role}</span>` : ''}
+          </div>
+          <div class="post-time">${p.time}</div>
+        </div>
+        <span class="discussion-tag-pill" style="margin-left:auto;">${p.tag}</span>
+      </div>
+      <div class="post-title">${p.title}</div>
+      <div class="post-body">${p.body}</div>
+      ${p.album ? `
+        <div class="post-attached">
+          <img src="${p.album.img}" alt="${p.album.title}">
+          <div>
+            <div class="post-attached-title">${p.album.title}</div>
+            <div class="post-attached-meta">${p.album.meta}</div>
+          </div>
+        </div>
+      ` : ''}
+      <div class="post-footer">
+        <button class="post-action ${p.liked?'liked':''}">
+          <svg viewBox="0 0 24 24" fill="${p.liked?'#f87171':'none'}" stroke="${p.liked?'#f87171':'currentColor'}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          ${p.likes}
+        </button>
+        <button class="post-action">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          ${p.comments}
+        </button>
+        <button class="post-action">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share
+        </button>
+        <button class="post-action" style="margin-left:auto;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTrendingTopics() {
+  const el = document.getElementById('trending-topics');
+  el.innerHTML = trendingTopics.map((t,i) => `
+    <div class="trending-topic">
+      <span class="trending-num">${i+1}</span>
+      <span class="trending-topic-name">${t.name}</span>
+      <span class="trending-count">${t.count}</span>
+    </div>
+  `).join('');
+}
+
+function renderOnlineUsers() {
+  const el = document.getElementById('online-users');
+  el.innerHTML = onlineUsers.map(u => `
+    <div class="online-user">
+      <div class="online-user-avatar-wrap">
+        <img class="online-user-avatar" src="${u.img}" alt="${u.name}">
+        <div class="online-dot"></div>
+      </div>
+      <div>
+        <div class="online-user-name">@${u.name}</div>
+        <div class="online-user-activity">${u.activity}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderJamRooms() {
+  const live = jamRooms.filter(r => r.live);
+  const soon = jamRooms.filter(r => !r.live);
+
+  const renderRoom = r => `
+    <div class="jam-card">
+      <div class="jam-card-header">
+        <img src="${r.img}" alt="${r.title}">
+        ${r.live ? `<div class="jam-live-badge"><div class="jam-live-dot"></div>LIVE</div>` : ''}
+        <div class="jam-genre-badge">${r.genre}</div>
+      </div>
+      <div class="jam-card-body">
+        <div class="jam-card-title">${r.title}</div>
+        <div class="jam-card-host">${r.host}</div>
+        <div class="jam-members">
+          <div class="jam-avatars">
+            ${r.avatars.slice(0,4).map(n=>`<img class="jam-avatar" src="https://i.pravatar.cc/150?img=${n}" alt="member">`).join('')}
+          </div>
+          <span class="jam-member-count">${r.live ? `${r.listeners} listening` : `${r.avatars.length} waiting`}</span>
+        </div>
+      </div>
+      <div class="jam-card-footer">
+        <span class="jam-listeners">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3z"/><path d="M3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>
+          ${r.genre}
+        </span>
+        <button class="btn-join">${r.live ? 'Join Now' : 'Notify Me'}</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('jam-live').innerHTML = live.map(renderRoom).join('');
+  document.getElementById('jam-soon').innerHTML = soon.map(renderRoom).join('');
+}
+
+function renderSidebarPlaylists() {
+  const el = document.getElementById('sidebar-playlists');
+  el.innerHTML = playlists.map(p => `
+    <div class="sidebar-playlist">
+      <img src="${p.img}" alt="${p.name}">
+      <div class="sidebar-playlist-info">
+        <div class="sidebar-playlist-name">${p.name}</div>
+        <div class="sidebar-playlist-meta">${p.meta}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== NAV =====
+let history = ['home'];
+
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const page = document.getElementById(`page-${pageId}`);
+  if (page) page.classList.add('active');
+
+  // Highlight nav
+  const navMap = { home: 0, artist: 4, community: 4, jam: 3 };
+  const navItems = document.querySelectorAll('.nav-item');
+
+  if (pageId === 'home') navItems[0].classList.add('active');
+  if (pageId === 'jam') navItems[3].classList.add('active');
+  if (pageId === 'community') navItems[4].classList.add('active');
+
+  document.getElementById('main-content').scrollTop = 0;
+  history.push(pageId);
+}
+
+function goBack() {
+  if (history.length > 1) {
+    history.pop();
+    showPage(history[history.length - 1]);
+    history.pop(); // showPage adds it back
+  }
+}
+
+function enterApp() {
+  document.getElementById('login-page').style.display = 'none';
+  const app = document.getElementById('app');
+  app.classList.add('visible');
+  initApp();
+}
+
+function initApp() {
+  renderArtists();
+  renderAlbums();
+  renderHomeDiscussions();
+  renderTracks();
+  renderDiscography();
+  renderCommunityPosts();
+  renderTrendingTopics();
+  renderOnlineUsers();
+  renderJamRooms();
+  renderSidebarPlaylists();
+}
+</script>
+</body>
+</html>
